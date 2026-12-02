@@ -1,0 +1,319 @@
+/* ==========================================================
+   Theme: Terminal — green phosphor on black
+   Active when <html data-theme="terminal">. Colours are the
+   variables below; extra touches are at the end of the file.
+   ========================================================== */
+
+:root {
+  --arrow-radius: 6px;
+  --arrow-shadow: none;
+  --avatar-radius: 8px;
+  --pill-radius: 4px;
+  --item-radius: 6px;
+  --icon-radius: 4px;
+  --btn-radius: 4px;
+  --icon-border: none;
+  --title-border: 1px dashed #2f7a46;
+  --item-hover-move: translateX(3px);
+  --btn-hover-move: translateY(-2px);
+  --item-shadow-hover: none;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --card-blur: none;
+  --name-spacing: -0.5px;
+  --name-weight: 700;
+  --on-accent: #031006;
+  --name-size: 1.75rem;
+  --bg: #030603;
+  --bg-deco: repeating-linear-gradient(0deg, rgba(57, 255, 122, 0.04) 0 1px, transparent 1px 3px);
+  --font-head: 'JetBrains Mono', monospace;
+  --font-body: 'JetBrains Mono', monospace;
+  --text: #b6ffc9;
+  --muted: #3f9a5c;
+  --accent: #39ff7a;
+  --name-color: #39ff7a;
+  --card-bg: #07100a;
+  --card-border: 1px solid #1d4a2b;
+  --card-radius: 8px;
+  --card-shadow: 0 0 0 1px #0d2414, 0 0 60px -10px rgba(57, 255, 122, 0.25);
+  --card-shadow-hover: 0 0 0 1px #1d4a2b, 0 0 80px -10px rgba(57, 255, 122, 0.4);
+  --avatar-ring: 0 0 0 2px #39ff7a, 0 0 25px rgba(57, 255, 122, 0.4);
+  --title-bg: transparent;
+  --title-fg: #39ff7a;
+  --divider: repeating-linear-gradient(90deg, #2f7a46 0 6px, transparent 6px 12px);
+  --item-bg: transparent;
+  --item-bg-hover: rgba(57, 255, 122, 0.07);
+  --item-border: 1px solid #143a20;
+  --icon-bg: rgba(57, 255, 122, 0.08);
+  --icon-fg: #39ff7a;
+  --btn-bg: transparent;
+  --btn-bg-hover: rgba(57, 255, 122, 0.1);
+  --btn-border: 1px solid #2f7a46;
+  --btn-fg: #b6ffc9;
+  --wa-bg: rgba(57, 255, 122, 0.06);
+  --wa-bg-hover: rgba(57, 255, 122, 0.14);
+  --arrow-bg: #07100a;
+  --arrow-bg-hover: #0d1f12;
+  --arrow-border: 1px solid #2f7a46;
+  --arrow-fg: #39ff7a;
+}
+
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+body::before {
+  background: var(--bg-deco);
+}
+
+/* arrows */
+.nav-arrow {
+  border-radius: var(--arrow-radius);
+  background: var(--arrow-bg);
+  border: var(--arrow-border);
+  color: var(--arrow-fg);
+  font-family: var(--font-head);
+  font-size: 0.6rem;
+  font-weight: 700;
+  gap: 4px;
+  box-shadow: var(--arrow-shadow);
+  transition: all 0.3s ease;
+}
+
+.nav-arrow i {
+  color: var(--arrow-fg);
+}
+
+.nav-arrow:hover {
+  transform: scale(1.06);
+  background: var(--arrow-bg-hover);
+}
+
+/* card */
+.card {
+  max-width: 430px;
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s ease;
+  animation: fade-terminal 0.9s ease-out forwards;
+}
+
+@keyframes fade-terminal {
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* avatar */
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--avatar-radius);
+  background: var(--icon-bg);
+  box-shadow: var(--avatar-ring);
+}
+
+.avatar-circle i {
+  font-size: 4rem;
+  color: var(--muted);
+}
+
+/* name & title */
+.name {
+  font-family: var(--font-head);
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  color: var(--name-color);
+  letter-spacing: var(--name-spacing);
+  line-height: 1.15;
+}
+
+.title {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--pill-radius);
+  background: var(--title-bg);
+  border: var(--title-border);
+  color: var(--title-fg);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.title i {
+  margin-right: 6px;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.divider {
+  height: 2px;
+  background: var(--divider);
+  margin: 1.1rem 0 1.5rem;
+}
+
+/* contacts */
+.contact-list {
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-item {
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--item-radius);
+  background: var(--item-bg);
+  border: var(--item-border);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  background: var(--item-bg-hover);
+  transform: var(--item-hover-move);
+  box-shadow: var(--item-shadow-hover);
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--icon-radius);
+  background: var(--icon-bg);
+  border: var(--icon-border);
+  color: var(--icon-fg);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.6rem;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.contact-value {
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.contact-item .fa-chevron-right {
+  color: var(--accent) !important;
+  opacity: 0.4 !important;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .fa-chevron-right {
+  transform: translateX(3px);
+}
+
+/* buttons */
+.actions {
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.4rem;
+}
+
+.action-btn {
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  box-shadow: var(--btn-shadow);
+}
+
+.action-btn i {
+  color: var(--accent);
+}
+
+.action-btn:hover {
+  background: var(--btn-bg-hover);
+  transform: var(--btn-hover-move);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.action-btn.whatsapp-btn {
+  background: var(--wa-bg);
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: var(--wa-bg-hover);
+}
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.8rem 1.2rem 2rem;
+  }
+
+  .name {
+    font-size: calc(var(--name-size) * 0.85);
+  }
+
+  .avatar-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .contact-item {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .action-btn {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Terminal extras ---------- */
+.name {
+  text-shadow: 0 0 12px rgba(57, 255, 122, 0.55);
+}
+
+.name::before {
+  content: '> ';
+  color: #2f7a46;
+}
+
+.name::after {
+  content: '_';
+  margin-left: 2px;
+  animation: blink-terminal 1s steps(1) infinite;
+}
+
+@keyframes blink-terminal {
+  50% { opacity: 0; }
+}
+
+.contact-label::before {
+  content: '$ ';
+}
+
+.action-btn {
+  text-transform: lowercase;
+}

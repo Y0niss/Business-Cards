@@ -1,0 +1,310 @@
+/* ==========================================================
+   Theme: Neo-Brutalism — thick ink, loud blocks
+   Active when <html data-theme="brutalist">. Colours are the
+   variables below; extra touches are at the end of the file.
+   ========================================================== */
+
+:root {
+  --arrow-radius: 14px;
+  --arrow-shadow: 4px 4px 0 #111111;
+  --avatar-radius: 18px;
+  --pill-radius: 8px;
+  --item-radius: 12px;
+  --icon-radius: 10px;
+  --btn-radius: 10px;
+  --icon-border: 2px solid #111111;
+  --title-border: 2px solid #111111;
+  --item-hover-move: translate(-2px, -2px);
+  --btn-hover-move: translate(-2px, -2px);
+  --item-shadow-hover: 4px 4px 0 #111111;
+  --btn-shadow: 3px 3px 0 #111111;
+  --btn-shadow-hover: 5px 5px 0 #111111;
+  --card-blur: none;
+  --name-spacing: -1px;
+  --name-weight: 700;
+  --on-accent: #111111;
+  --name-size: 2.3rem;
+  --bg: #fff1b8;
+  --bg-deco: radial-gradient(#11111122 1.5px, transparent 1.5px) 0 0 / 22px 22px;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --text: #111111;
+  --muted: #55524a;
+  --accent: #ff5c39;
+  --name-color: #111111;
+  --card-bg: #ffffff;
+  --card-border: 3px solid #111111;
+  --card-radius: 18px;
+  --card-shadow: 10px 10px 0 #111111;
+  --card-shadow-hover: 14px 14px 0 #111111;
+  --avatar-ring: 0 0 0 3px #111111, 6px 6px 0 #111111;
+  --title-bg: #7aa2ff;
+  --title-fg: #111111;
+  --divider: #111111;
+  --item-bg: #ffffff;
+  --item-bg-hover: #fff1b8;
+  --item-border: 2px solid #111111;
+  --icon-bg: #ffd23f;
+  --icon-fg: #111111;
+  --btn-bg: #ffffff;
+  --btn-bg-hover: #ffd23f;
+  --btn-border: 2px solid #111111;
+  --btn-fg: #111111;
+  --wa-bg: #9cf0b4;
+  --wa-bg-hover: #7be49a;
+  --arrow-bg: #ffffff;
+  --arrow-bg-hover: #ffd23f;
+  --arrow-border: 3px solid #111111;
+  --arrow-fg: #111111;
+}
+
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+body::before {
+  background: var(--bg-deco);
+}
+
+/* arrows */
+.nav-arrow {
+  border-radius: var(--arrow-radius);
+  background: var(--arrow-bg);
+  border: var(--arrow-border);
+  color: var(--arrow-fg);
+  font-family: var(--font-head);
+  font-size: 0.6rem;
+  font-weight: 700;
+  gap: 4px;
+  box-shadow: var(--arrow-shadow);
+  transition: all 0.3s ease;
+}
+
+.nav-arrow i {
+  color: var(--arrow-fg);
+}
+
+.nav-arrow:hover {
+  transform: scale(1.06);
+  background: var(--arrow-bg-hover);
+}
+
+/* card */
+.card {
+  max-width: 430px;
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s ease;
+  animation: fade-brutalist 0.9s ease-out forwards;
+}
+
+@keyframes fade-brutalist {
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* avatar */
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--avatar-radius);
+  background: var(--icon-bg);
+  box-shadow: var(--avatar-ring);
+}
+
+.avatar-circle i {
+  font-size: 4rem;
+  color: var(--muted);
+}
+
+/* name & title */
+.name {
+  font-family: var(--font-head);
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  color: var(--name-color);
+  letter-spacing: var(--name-spacing);
+  line-height: 1.15;
+}
+
+.title {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--pill-radius);
+  background: var(--title-bg);
+  border: var(--title-border);
+  color: var(--title-fg);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.title i {
+  margin-right: 6px;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.divider {
+  height: 2px;
+  background: var(--divider);
+  margin: 1.1rem 0 1.5rem;
+}
+
+/* contacts */
+.contact-list {
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-item {
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--item-radius);
+  background: var(--item-bg);
+  border: var(--item-border);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  background: var(--item-bg-hover);
+  transform: var(--item-hover-move);
+  box-shadow: var(--item-shadow-hover);
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--icon-radius);
+  background: var(--icon-bg);
+  border: var(--icon-border);
+  color: var(--icon-fg);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.6rem;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.contact-value {
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.contact-item .fa-chevron-right {
+  color: var(--accent) !important;
+  opacity: 0.4 !important;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .fa-chevron-right {
+  transform: translateX(3px);
+}
+
+/* buttons */
+.actions {
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.4rem;
+}
+
+.action-btn {
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  box-shadow: var(--btn-shadow);
+}
+
+.action-btn i {
+  color: var(--accent);
+}
+
+.action-btn:hover {
+  background: var(--btn-bg-hover);
+  transform: var(--btn-hover-move);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.action-btn.whatsapp-btn {
+  background: var(--wa-bg);
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: var(--wa-bg-hover);
+}
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.8rem 1.2rem 2rem;
+  }
+
+  .name {
+    font-size: calc(var(--name-size) * 0.85);
+  }
+
+  .avatar-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .contact-item {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .action-btn {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Brutalist extras ---------- */
+.card:hover {
+  transform: translate(-4px, -4px);
+}
+
+.action-btn i,
+.title i,
+.contact-item .fa-chevron-right {
+  color: #111111 !important;
+}
+
+.contact-item .fa-chevron-right {
+  opacity: 1 !important;
+}
+
+.action-btn.whatsapp-btn i {
+  color: #111111;
+}

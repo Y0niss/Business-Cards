@@ -18,7 +18,14 @@
     { id: 'maximalist', name: 'Maximalist',   tag: 'Gold · ember',     font: "'Playfair Display', serif", icon: 'fa-code',        corner: '❧', palette: ['#0a0808', '#1a1210', '#c9a84c', '#ff6b35', '#2d1f1a'] },
     { id: 'vangogh',    name: 'Van Gogh',     tag: 'Starry night',     font: "'Playfair Display', serif", icon: 'fa-palette',     corner: '✦', palette: ['#1a1410', '#1f1714', '#d4a843', '#e8b84a', '#4a7a9a'] },
     { id: 'cowboy',     name: 'Cowboy',       tag: 'Leather · brass',  font: "'Playfair Display', serif", icon: 'fa-hat-cowboy',  corner: '✦', palette: ['#2a1f18', '#3d2a1a', '#b8863a', '#d4a84a', '#8a6a3a'] },
-    { id: 'natural',    name: 'Natural',      tag: 'Sage · linen',     font: "'Playfair Display', serif", icon: 'fa-leaf',        corner: '✦', palette: ['#e8e0d8', '#f5f0ea', '#8a9a7a', '#6a7a5a', '#4a5a3a'] }
+    { id: 'natural',    name: 'Natural',      tag: 'Sage · linen',     font: "'Playfair Display', serif", icon: 'fa-leaf',        corner: '✦', palette: ['#e8e0d8', '#f5f0ea', '#8a9a7a', '#6a7a5a', '#4a5a3a'] },
+    { id: 'aurora',     name: 'Aurora Glass', tag: 'Frosted · glow',   font: "'Space Grotesk', sans-serif", icon: 'fa-code',     corner: '',  palette: ['#070b1a', '#7cf5d3', '#b58cff', '#ff50aa', '#eef3ff'] },
+    { id: 'brutalist',  name: 'Brutalist',    tag: 'Bold · blocky',    font: "'Space Grotesk', sans-serif", icon: 'fa-bolt',     corner: '',  palette: ['#fff1b8', '#ffffff', '#ffd23f', '#7aa2ff', '#111111'] },
+    { id: 'terminal',   name: 'Terminal',     tag: 'Hacker · mono',    font: "'JetBrains Mono', monospace", icon: 'fa-terminal', corner: '',  palette: ['#030603', '#07100a', '#1d4a2b', '#39ff7a', '#b6ffc9'] },
+    { id: 'ocean',      name: 'Ocean',        tag: 'Deep sea · sand',  font: "'Poppins', sans-serif",       icon: 'fa-water',    corner: '',  palette: ['#021a2e', '#053457', '#0f6e94', '#4fd1e8', '#f6e7c1'] },
+    { id: 'sakura',     name: 'Sakura',       tag: 'Blossom · soft',   font: "'DM Serif Display', serif",   icon: 'fa-seedling', corner: '',  palette: ['#fff0f3', '#fffafb', '#f4b9c7', '#e8708c', '#6b2c3e'] },
+    { id: 'editorial',  name: 'Editorial',    tag: 'Newsprint · ink',  font: "'DM Serif Display', serif",   icon: 'fa-pen-nib',  corner: '',  palette: ['#e9e7e1', '#fbfaf6', '#d6d2c8', '#c8102e', '#141414'] },
+    { id: 'clay',       name: 'Clay',         tag: 'Pastel · 3D',      font: "'Quicksand', sans-serif",     icon: 'fa-shapes',   corner: '',  palette: ['#e8e3ff', '#f5f2ff', '#ffd6cc', '#c9f2e8', '#7b61ff'] }
   ];
   var STORAGE_KEY = 'card-theme';
 

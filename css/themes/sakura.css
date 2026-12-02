@@ -1,0 +1,305 @@
+/* ==========================================================
+   Theme: Sakura — soft blossom pink & plum
+   Active when <html data-theme="sakura">. Colours are the
+   variables below; extra touches are at the end of the file.
+   ========================================================== */
+
+:root {
+  --arrow-radius: 50%;
+  --arrow-shadow: 0 6px 16px -8px rgba(200, 90, 120, 0.4);
+  --avatar-radius: 50%;
+  --pill-radius: 999px;
+  --item-radius: 18px;
+  --icon-radius: 50%;
+  --btn-radius: 999px;
+  --icon-border: 1px solid #f6d3dc;
+  --title-border: none;
+  --item-hover-move: translateX(3px);
+  --btn-hover-move: translateY(-2px);
+  --item-shadow-hover: none;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --card-blur: none;
+  --name-spacing: 0;
+  --name-weight: 400;
+  --on-accent: #ffffff;
+  --name-size: 2.2rem;
+  --bg: #fff0f3;
+  --bg-deco: radial-gradient(8px 6px at 12% 18%, #f7b6c4 60%, transparent 62%), radial-gradient(6px 5px at 82% 12%, #f9c7d2 60%, transparent 62%), radial-gradient(7px 5px at 90% 70%, #f7b6c4 60%, transparent 62%), radial-gradient(5px 4px at 8% 82%, #f9c7d2 60%, transparent 62%), radial-gradient(60% 50% at 50% 0%, #ffe1e8, transparent 70%);
+  --font-head: 'DM Serif Display', serif;
+  --font-body: 'Quicksand', sans-serif;
+  --text: #5a2a3a;
+  --muted: #b07d8b;
+  --accent: #e8708c;
+  --name-color: #6b2c3e;
+  --card-bg: #fffafb;
+  --card-border: 1px solid #f6d3dc;
+  --card-radius: 30px;
+  --card-shadow: 0 25px 60px -25px rgba(200, 90, 120, 0.35);
+  --card-shadow-hover: 0 35px 70px -25px rgba(200, 90, 120, 0.45);
+  --avatar-ring: 0 0 0 5px #ffffff, 0 0 0 7px #f4b9c7;
+  --title-bg: #ffe4ea;
+  --title-fg: #b2475f;
+  --divider: linear-gradient(90deg, transparent, #f4b9c7, transparent);
+  --item-bg: #fff3f6;
+  --item-bg-hover: #ffe7ed;
+  --item-border: 1px solid #fbe0e7;
+  --icon-bg: #ffffff;
+  --icon-fg: #e8708c;
+  --btn-bg: #ffffff;
+  --btn-bg-hover: #ffe7ed;
+  --btn-border: 1px solid #f4c6d1;
+  --btn-fg: #6b2c3e;
+  --wa-bg: #eefaf1;
+  --wa-bg-hover: #e0f5e6;
+  --arrow-bg: #ffffff;
+  --arrow-bg-hover: #ffe7ed;
+  --arrow-border: 1px solid #f4c6d1;
+  --arrow-fg: #b2475f;
+}
+
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+body::before {
+  background: var(--bg-deco);
+}
+
+/* arrows */
+.nav-arrow {
+  border-radius: var(--arrow-radius);
+  background: var(--arrow-bg);
+  border: var(--arrow-border);
+  color: var(--arrow-fg);
+  font-family: var(--font-head);
+  font-size: 0.6rem;
+  font-weight: 700;
+  gap: 4px;
+  box-shadow: var(--arrow-shadow);
+  transition: all 0.3s ease;
+}
+
+.nav-arrow i {
+  color: var(--arrow-fg);
+}
+
+.nav-arrow:hover {
+  transform: scale(1.06);
+  background: var(--arrow-bg-hover);
+}
+
+/* card */
+.card {
+  max-width: 430px;
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s ease;
+  animation: fade-sakura 0.9s ease-out forwards;
+}
+
+@keyframes fade-sakura {
+  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* avatar */
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--avatar-radius);
+  background: var(--icon-bg);
+  box-shadow: var(--avatar-ring);
+}
+
+.avatar-circle i {
+  font-size: 4rem;
+  color: var(--muted);
+}
+
+/* name & title */
+.name {
+  font-family: var(--font-head);
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  color: var(--name-color);
+  letter-spacing: var(--name-spacing);
+  line-height: 1.15;
+}
+
+.title {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--pill-radius);
+  background: var(--title-bg);
+  border: var(--title-border);
+  color: var(--title-fg);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.title i {
+  margin-right: 6px;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.divider {
+  height: 2px;
+  background: var(--divider);
+  margin: 1.1rem 0 1.5rem;
+}
+
+/* contacts */
+.contact-list {
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-item {
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--item-radius);
+  background: var(--item-bg);
+  border: var(--item-border);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  background: var(--item-bg-hover);
+  transform: var(--item-hover-move);
+  box-shadow: var(--item-shadow-hover);
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--icon-radius);
+  background: var(--icon-bg);
+  border: var(--icon-border);
+  color: var(--icon-fg);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.6rem;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.contact-value {
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.contact-item .fa-chevron-right {
+  color: var(--accent) !important;
+  opacity: 0.4 !important;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .fa-chevron-right {
+  transform: translateX(3px);
+}
+
+/* buttons */
+.actions {
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.4rem;
+}
+
+.action-btn {
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  box-shadow: var(--btn-shadow);
+}
+
+.action-btn i {
+  color: var(--accent);
+}
+
+.action-btn:hover {
+  background: var(--btn-bg-hover);
+  transform: var(--btn-hover-move);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.action-btn.whatsapp-btn {
+  background: var(--wa-bg);
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: var(--wa-bg-hover);
+}
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.8rem 1.2rem 2rem;
+  }
+
+  .name {
+    font-size: calc(var(--name-size) * 0.85);
+  }
+
+  .avatar-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .contact-item {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .action-btn {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Sakura extras ---------- */
+.contact-value,
+.action-btn {
+  font-weight: 600;
+}
+
+.name::after {
+  content: '❀';
+  display: block;
+  font-size: 0.9rem;
+  color: #f4a3b6;
+  margin-top: 0.2rem;
+}

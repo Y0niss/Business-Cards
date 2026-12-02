@@ -1,6 +1,6 @@
 # Business Card — Younis Ibrahim
 
-One page, 8 themes. Arrows (or ← → keys / swipe) switch the theme; the palette button opens a theme picker.
+One page, 15 themes. Arrows (or ← → keys / swipe) switch the theme; the palette button opens a theme picker.
 Link to a theme directly with a hash, e.g. `index.html#vintage`.
 
 ```
