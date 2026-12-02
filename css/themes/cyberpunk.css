@@ -307,3 +307,70 @@ body::before {
   text-transform: uppercase;
   font-size: 0.65rem;
 }
+
+/* ---------- Redesign: angled HUD panel + glitch name ---------- */
+.card {
+  border-radius: 0;
+  clip-path: polygon(0 22px, 22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  border: none;
+  background:
+    linear-gradient(135deg, #00ffff 0 22px, transparent 23px) top left / 100% 100% no-repeat,
+    linear-gradient(160deg, rgba(20, 24, 40, 0.97), rgba(10, 12, 22, 0.97));
+  box-shadow: none;
+  filter: drop-shadow(0 0 18px rgba(0, 255, 255, 0.25));
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.card::after {
+  content: 'ID // 0x5F-YNS';
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 2px;
+  color: rgba(255, 0, 255, 0.7);
+}
+
+.name {
+  text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff, 0 0 18px rgba(0, 255, 255, 0.5);
+}
+
+.avatar-circle {
+  border-radius: 0;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: linear-gradient(135deg, #00ffff, #ff00ff);
+  padding: 3px;
+}
+
+.avatar-circle img {
+  clip-path: inherit;
+}
+
+.contact-item,
+.action-btn,
+.contact-icon,
+.title {
+  border-radius: 0;
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+.contact-item {
+  border-left: 3px solid #00ffff;
+}
+
+.contact-item:hover {
+  border-left-color: #ff00ff;
+}
+
+.nav-arrow {
+  border-radius: 0;
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}

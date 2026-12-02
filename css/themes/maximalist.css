@@ -310,3 +310,71 @@ body::before {
 .corner.tr { top: 14px; right: 16px; transform: scaleX(-1); }
 .corner.bl { bottom: 14px; left: 16px; transform: scaleY(-1); }
 .corner.br { bottom: 14px; right: 16px; transform: scale(-1, -1); }
+
+/* ---------- Redesign: Art Deco — sunburst, double frame, diamonds ---------- */
+body::before {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 110%, rgba(201, 168, 76, 0.07) 0 4deg, transparent 4deg 10deg),
+    radial-gradient(45% 40% at 15% 20%, rgba(255, 107, 53, 0.2), transparent 70%);
+}
+
+.card {
+  border-radius: 0;
+  border: 2px solid #c9a84c;
+  outline: 1px solid #c9a84c;
+  outline-offset: -10px;
+  box-shadow: 0 0 0 6px #0a0808, 0 0 0 8px #c9a84c, 0 40px 80px -25px rgba(255, 107, 53, 0.4);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 180px;
+  height: 90px;
+  transform: translateX(-50%);
+  background: repeating-conic-gradient(from -90deg at 50% 0%, rgba(201, 168, 76, 0.35) 0 6deg, transparent 6deg 15deg);
+  -webkit-mask: radial-gradient(circle at 50% 0%, #000 0 88px, transparent 89px);
+  mask: radial-gradient(circle at 50% 0%, #000 0 88px, transparent 89px);
+  pointer-events: none;
+}
+
+.avatar-circle {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #0a0808, 0 0 0 5px #c9a84c, 0 0 0 9px #0a0808, 0 0 0 10px #ff6b35;
+}
+
+.name {
+  text-transform: uppercase;
+  font-style: normal;
+  letter-spacing: 3px;
+  font-size: 1.9rem;
+}
+
+.title {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.65rem;
+}
+
+.contact-item {
+  border-radius: 0;
+}
+
+.contact-icon {
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.82);
+}
+
+.contact-icon i {
+  transform: rotate(-45deg);
+}
+
+.action-btn {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.65rem;
+}

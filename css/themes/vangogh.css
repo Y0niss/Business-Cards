@@ -309,3 +309,58 @@ body::before {
 .corner.tr { top: 14px; right: 16px; transform: scaleX(-1); }
 .corner.bl { bottom: 14px; left: 16px; transform: scaleY(-1); }
 .corner.br { bottom: 14px; right: 16px; transform: scale(-1, -1); }
+
+/* ---------- Redesign: painted swirls & brush strokes ---------- */
+body::before {
+  background:
+    radial-gradient(3px 3px at 15% 20%, #f2d27a, transparent),
+    radial-gradient(3px 3px at 88% 40%, #e8b84a, transparent),
+    repeating-radial-gradient(circle at 78% 18%, rgba(232, 184, 74, 0.16) 0 6px, transparent 6px 16px),
+    repeating-radial-gradient(circle at 18% 70%, rgba(74, 122, 154, 0.22) 0 8px, transparent 8px 20px),
+    linear-gradient(180deg, #14202c, #1a1410);
+}
+
+.card {
+  border: 6px solid transparent;
+  border-radius: 26px 10px 28px 12px;
+  background:
+    linear-gradient(165deg, #22302f, #1f1714) padding-box,
+    repeating-linear-gradient(60deg, #d4a843 0 6px, #b8862e 6px 10px, #e8c25a 10px 14px) border-box;
+}
+
+.name {
+  position: relative;
+}
+
+.name-title::after {
+  content: '';
+  display: block;
+  width: 170px;
+  height: 10px;
+  margin: 0.3rem auto 0;
+  background: #4a7a9a;
+  border-radius: 60% 40% 55% 45%;
+  opacity: 0.7;
+  transform: rotate(-2deg);
+}
+
+.avatar-circle {
+  padding: 4px;
+  background: repeating-conic-gradient(#e8b84a 0 12deg, #4a7a9a 12deg 24deg);
+}
+
+.avatar-circle img {
+  border-radius: 50%;
+}
+
+.contact-item {
+  border-radius: 18px 6px 18px 6px;
+}
+
+.contact-icon {
+  border-radius: 50% 40% 55% 45%;
+}
+
+.action-btn {
+  border-radius: 14px 4px 14px 4px;
+}

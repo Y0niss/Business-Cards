@@ -304,3 +304,72 @@ body::before {
 .title {
   font-family: 'Playfair Display', serif;
 }
+
+/* ---------- Redesign: old postcard with stamp & postmark ---------- */
+.card {
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(106, 90, 72, 0.06) 27px 28px),
+    #f5ede1;
+  outline: 2px dashed rgba(106, 90, 72, 0.45);
+  outline-offset: -12px;
+  box-shadow: 0 1px 0 #c4ad93, 0 25px 45px -20px rgba(61, 50, 40, 0.6), 0 0 0 8px #efe4d2;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 52px;
+  height: 62px;
+  background:
+    radial-gradient(circle at 50% 50%, #c9776a 0 14px, transparent 15px),
+    #e8d8c0;
+  border: 3px dotted #f5ede1;
+  outline: 1px solid #c4ad93;
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+
+.card::after {
+  content: 'CAIRO · EST. 2025';
+  position: absolute;
+  top: 34px;
+  right: 58px;
+  padding: 0.6rem 0.4rem;
+  border: 2px solid rgba(160, 60, 50, 0.45);
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.45rem;
+  letter-spacing: 1px;
+  color: rgba(160, 60, 50, 0.55);
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.avatar-circle img {
+  filter: sepia(0.55) contrast(1.05);
+}
+
+.title {
+  transform: rotate(-2deg);
+  border: 2px solid #a03c32;
+  color: #a03c32;
+  background: transparent;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+}
+
+.title i {
+  color: #a03c32;
+}
+
+.contact-item {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
