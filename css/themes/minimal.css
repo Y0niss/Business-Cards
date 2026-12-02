@@ -1,0 +1,293 @@
+/* ==========================================================
+   Theme: Minimal — clean white, soft greys
+   Active when <html data-theme="minimal">. Shared structure is
+   in base.css; only this theme's look lives here.
+   ========================================================== */
+
+body {
+  background: #f5f5f7;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* subtle background texture */
+body::before {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.02) 0%, transparent 60%),
+    radial-gradient(circle at 80% 50%, rgba(0, 0, 0, 0.02) 0%, transparent 60%);
+}
+
+/* Navigation arrows - minimal style */
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e8e8ea;
+  color: #1a1a1e;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  gap: 4px;
+  font-size: 0.55rem;
+  color: #1a1a1e;
+}
+
+.nav-arrow i {
+  font-size: 0.85rem;
+  color: #1a1a1e;
+}
+
+.nav-arrow:hover {
+  background: #f0f0f2;
+  border-color: #d0d0d4;
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.nav-arrow:active {
+  transform: scale(0.94);
+}
+
+/* main card – minimal style */
+.card {
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.04),
+    0 1px 4px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* Fade-in animation - loads in 1 second */
+  animation: fadeMinimal 0.9s ease-out forwards;
+}
+
+@keyframes fadeMinimal {
+  0% { 
+    opacity: 0; 
+    transform: translateY(16px) scale(0.98);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 40px rgba(0, 0, 0, 0.06),
+    0 1px 4px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+/* avatar – minimal */
+
+.avatar-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f0f0f2;
+  box-shadow: 0 0 0 1px #e8e8ea;
+}
+
+.avatar-circle i {
+  font-size: 3.8rem;
+  color: #b0b0b8;
+}
+
+/* name & title – minimal */
+
+.name {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1e;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.15rem;
+}
+
+.name::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: 0.6rem auto 0;
+  background: #d0d0d4;
+  border-radius: 4px;
+}
+
+.title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #6e6e78;
+  padding: 0.15rem 0;
+  letter-spacing: 0.2px;
+}
+
+.title i {
+  margin-right: 6px;
+  opacity: 0.5;
+  color: #6e6e78;
+  font-size: 0.75rem;
+}
+
+/* divider – minimal */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8e8ea, transparent);
+  margin: 1rem 0 1.4rem;
+  opacity: 0.6;
+}
+
+/* contact list – minimal */
+.contact-list {
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-item {
+  gap: 0.9rem;
+  padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+  border-radius: 12px;
+  background: transparent;
+  transition: all 0.3s ease;
+  color: #1a1a1e;
+}
+
+.contact-item:hover {
+  background: #f5f5f7;
+  transform: translateX(2px);
+}
+
+.contact-icon {
+  width: 38px;
+  height: 38px;
+  background: #f5f5f7;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #1a1a1e;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: #e8e8ea;
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.8px;
+  color: #9a9aa2;
+}
+
+.contact-value {
+  font-size: 0.9rem;
+  color: #1a1a1e;
+}
+
+.contact-item .fa-chevron-right {
+  color: #c8c8ce !important;
+  opacity: 0.3 !important;
+  transition: all 0.3s ease;
+  font-size: 0.6rem;
+}
+
+.contact-item:hover .fa-chevron-right {
+  transform: translateX(2px);
+}
+
+/* action buttons – minimal */
+.actions {
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.2rem;
+}
+
+.action-btn {
+  background: #f5f5f7;
+  border: 1px solid #e8e8ea;
+  border-radius: 40px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: #1a1a1e;
+  gap: 6px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.1px;
+}
+
+.action-btn i {
+  font-size: 0.85rem;
+  color: #6e6e78;
+}
+
+.action-btn:hover {
+  background: #ececee;
+  border-color: #d0d0d4;
+  transform: scale(1.02);
+  color: #1a1a1e;
+}
+
+.action-btn:hover i {
+  color: #1a1a1e;
+}
+
+/* WhatsApp button – full width, minimal */
+.action-btn.whatsapp-btn {
+  background: #f0f7f0;
+  border-color: #d0e0d0;
+  color: #2a5a2a;
+  margin-top: 0.15rem;
+}
+
+.action-btn.whatsapp-btn i {
+  color: #3a8a4a;
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: #e4efe4;
+  border-color: #b0d0b0;
+  color: #1a4a1a;
+}
+
+.action-btn.whatsapp-btn:hover i {
+  color: #2a7a3a;
+}
+
+/* responsive */
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.8rem 1.2rem 2rem;
+    border-radius: 1.2rem;
+  }
+  .name {
+    font-size: 1.5rem;
+  }
+  .avatar-circle {
+    width: 80px;
+    height: 80px;
+  }
+  .contact-item {
+    padding: 0.3rem 0.4rem 0.3rem 0.3rem;
+  }
+  .contact-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+  .action-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.65rem;
+    gap: 4px;
+    min-width: 55px;
+  }
+}

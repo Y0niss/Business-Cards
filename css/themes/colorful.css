@@ -1,0 +1,521 @@
+/* ==========================================================
+   Theme: Color Splash — rainbow gradients on near-black
+   Active when <html data-theme="colorful">. Shared structure is
+   in base.css; only this theme's look lives here.
+   ========================================================== */
+
+body {
+  background: #0a0a0f;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* animated color splash background */
+body::before {
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255, 0, 150, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 200, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 200, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(100, 0, 255, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(255, 100, 0, 0.10) 0%, transparent 35%);
+  animation: splashMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes splashMove {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(2%, -3%) rotate(2deg) scale(1.05); }
+  50% { transform: translate(-1%, 4%) rotate(-1deg) scale(0.98); }
+  75% { transform: translate(3%, 1%) rotate(3deg) scale(1.03); }
+  100% { transform: translate(-2%, -2%) rotate(-2deg) scale(1.02); }
+}
+
+/* floating color particles */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 10% 20%, rgba(255, 0, 200, 0.3), transparent),
+    radial-gradient(2px 2px at 30% 70%, rgba(0, 255, 200, 0.3), transparent),
+    radial-gradient(2px 2px at 50% 10%, rgba(255, 200, 0, 0.3), transparent),
+    radial-gradient(2px 2px at 70% 80%, rgba(100, 0, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 90% 40%, rgba(255, 50, 50, 0.3), transparent),
+    radial-gradient(2px 2px at 20% 90%, rgba(0, 200, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 80% 30%, rgba(255, 100, 0, 0.3), transparent),
+    radial-gradient(2px 2px at 40% 50%, rgba(200, 0, 255, 0.3), transparent);
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+  animation: particleFloat 20s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 200px; }
+}
+
+/* Navigation arrows - color splash style */
+.nav-arrow {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.1rem;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  box-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.03),
+    inset 0 0 30px rgba(255, 255, 255, 0.02);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  gap: 4px;
+  font-size: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-arrow::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 0, 200, 0.1), transparent, rgba(0, 255, 200, 0.1), transparent, rgba(255, 200, 0, 0.1), transparent);
+  animation: spinGlow 6s linear infinite;
+}
+
+.nav-arrow i {
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-arrow span {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 50px rgba(255, 0, 200, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.05);
+  transform: scale(1.05);
+  color: #fff;
+}
+
+.nav-arrow:hover i {
+  color: #ff00cc;
+  text-shadow: 0 0 30px rgba(255, 0, 200, 0.4);
+}
+
+/* main card – color splash style */
+.card {
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 2rem;
+  padding: 2.2rem 2rem 2.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 8px 40px rgba(0, 0, 0, 0.4),
+    inset 0 0 60px rgba(255, 255, 255, 0.02);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* Fade-in animation - loads in 1 second */
+  animation: fadeSplash 1s ease-out forwards;
+  overflow: hidden;
+}
+
+/* animated gradient border */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 2rem;
+  background: conic-gradient(from 0deg, 
+    #ff0066, #ff00cc, #6600ff, #0066ff, #00ffcc, #66ff00, #ffcc00, #ff0066);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: rainbowBorder 6s ease-in-out infinite;
+  filter: blur(0px);
+  opacity: 0.6;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2rem;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 0, 200, 0.05), transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(0, 255, 200, 0.05), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes rainbowBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeSplash {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.95);
+    filter: blur(8px);
+  }
+  40% {
+    filter: blur(2px);
+    transform: translateY(-5px) scale(1.01);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.card:hover {
+  box-shadow: 
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(255, 0, 200, 0.05),
+    inset 0 0 60px rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* avatar / photo – color splash frame */
+.avatar {
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 0 4px rgba(255, 255, 255, 0.1),
+    0 0 0 8px rgba(255, 255, 255, 0.05),
+    0 0 40px rgba(255, 0, 200, 0.2),
+    0 6px 30px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #1a0a2a, #0a1a2a);
+  transition: all 0.4s ease;
+}
+
+.avatar-circle::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, 
+    transparent, rgba(255, 0, 200, 0.15), 
+    transparent, rgba(0, 255, 200, 0.15), 
+    transparent, rgba(255, 200, 0, 0.15), 
+    transparent);
+  animation: spinGlow 8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes spinGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.avatar-circle i {
+  font-size: 4.5rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* name & title – color splash */
+.name-title {
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff0066, #ff00cc, #6600ff, #0066ff, #00ffcc);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientText 4s ease-in-out infinite;
+  letter-spacing: -0.5px;
+  text-shadow: none;
+}
+
+@keyframes gradientText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.name::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 0.4rem auto 0;
+  background: linear-gradient(90deg, transparent, #ff00cc, #00ffcc, transparent);
+  border-radius: 10px;
+}
+
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.3rem 1.6rem;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.title i {
+  margin-right: 6px;
+  color: #ff00cc;
+}
+
+/* divider – color splash */
+.divider {
+  background: linear-gradient(90deg, transparent, #ff0066, #ff00cc, #6600ff, #0066ff, #00ffcc, transparent);
+  opacity: 0.4;
+  border-radius: 10px;
+  animation: dividerPulse 3s ease-in-out infinite;
+}
+
+@keyframes dividerPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.divider::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff00cc;
+  font-size: 0.7rem;
+  background: rgba(10, 10, 15, 0.8);
+  padding: 0 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* contact list – color splash */
+.contact-list {
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-item {
+  padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+}
+
+.contact-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 200, 0.06), transparent);
+  transition: left 0.6s ease;
+}
+
+.contact-item:hover::before {
+  left: 100%;
+}
+
+.contact-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 30px rgba(255, 0, 200, 0.04), inset 0 0 30px rgba(255, 255, 255, 0.02);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 40px;
+  font-size: 1.1rem;
+  color: #ff00cc;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.4s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: rgba(255, 0, 200, 0.08);
+  border-color: rgba(255, 0, 200, 0.2);
+  box-shadow: 0 0 30px rgba(255, 0, 200, 0.05);
+  color: #00ffcc;
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.6rem;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.3);
+  opacity: 0.8;
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-value {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-item .fa-chevron-right {
+  color: rgba(255, 255, 255, 0.2) !important;
+  opacity: 0.3 !important;
+  transition: all 0.3s ease;
+  font-size: 0.7rem;
+}
+
+.contact-item:hover .fa-chevron-right {
+  opacity: 0.8 !important;
+  transform: translateX(4px);
+  color: #ff00cc !important;
+}
+
+/* action buttons – color splash */
+.actions {
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 60px;
+  padding: 0.6rem 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  gap: 6px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.action-btn:hover::before {
+  left: 100%;
+}
+
+.action-btn i {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 30px rgba(255, 0, 200, 0.05);
+  transform: scale(1.02);
+  color: #fff;
+}
+
+.action-btn:hover i {
+  color: #ff00cc;
+  text-shadow: 0 0 30px rgba(255, 0, 200, 0.3);
+}
+
+/* WhatsApp button – full width, color splash */
+.action-btn.whatsapp-btn {
+  background: rgba(37, 211, 102, 0.06);
+  border-color: rgba(37, 211, 102, 0.15);
+  color: rgba(37, 211, 102, 0.8);
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.3);
+  box-shadow: 0 0 40px rgba(37, 211, 102, 0.06);
+  color: #25d366;
+}
+
+.action-btn.whatsapp-btn:hover i {
+  color: #25d366;
+  text-shadow: 0 0 30px rgba(37, 211, 102, 0.3);
+}
+
+/* responsive */
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.6rem 1.2rem 1.8rem;
+    border-radius: 1.4rem;
+  }
+  .card::before {
+    border-radius: 1.4rem;
+  }
+  .card::after {
+    border-radius: 1.4rem;
+  }
+  .name {
+    font-size: 1.8rem;
+  }
+  .avatar-circle {
+    width: 95px;
+    height: 95px;
+  }
+  .contact-item {
+    padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+  }
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+  .action-btn {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.7rem;
+    gap: 5px;
+    min-width: 60px;
+  }
+}

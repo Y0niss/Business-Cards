@@ -1,0 +1,203 @@
+/* ==========================================================
+   Base — structure shared by all 8 card themes.
+   Each theme in themes/*.css overrides the look.
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-arrow {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  z-index: 2;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nav-arrow i {
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.nav-arrow:active {
+  transform: scale(0.92);
+}
+
+.card {
+  width: 100%;
+  padding: 2.5rem 2rem 2.8rem;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+}
+
+.avatar-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-circle i {
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-circle img:not([src]),
+.avatar-circle img[src=""] {
+  display: none;
+}
+
+.avatar-circle img:not([src]) + i,
+.avatar-circle img[src=""] + i {
+  display: inline-block;
+}
+
+.name-title {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.name {
+  margin-bottom: 0.2rem;
+}
+
+.title {
+  font-weight: 400;
+  display: inline-block;
+  letter-spacing: 1.5px;
+}
+
+.title i {
+  opacity: 0.7;
+}
+
+.divider {
+  height: 2px;
+  margin: 1.2rem 0 1.6rem;
+  position: relative;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  position: relative;
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  display: flex;
+  min-width: 0;
+}
+
+.contact-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-item:hover .fa-chevron-right {
+  opacity: 0.7 !important;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  flex: 1 0 auto;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.action-btn i {
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.action-btn.whatsapp-btn {
+  flex: 1 1 100%;
+  margin-top: 0.2rem;
+}
+
+.action-btn.whatsapp-btn i {
+  color: #25d366;
+}

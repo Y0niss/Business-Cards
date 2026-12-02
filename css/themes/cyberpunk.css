@@ -1,0 +1,425 @@
+/* ==========================================================
+   Theme: Cyberpunk — neon cyan & magenta on deep navy
+   Active when <html data-theme="cyberpunk">. Shared structure is
+   in base.css; only this theme's look lives here.
+   ========================================================== */
+
+body {
+  background: #0b0d15;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* cyberpunk background glitch effect */
+body::before {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(0, 255, 200, 0.03) 0%, transparent 40%);
+}
+
+/* grid overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Navigation arrows - cyberpunk style */
+.nav-arrow {
+  border-radius: 50%;
+  background: rgba(11, 13, 21, 0.85);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(0, 255, 255, 0.25);
+  color: #00ffff;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.05),
+    inset 0 0 30px rgba(0, 255, 255, 0.03);
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  gap: 4px;
+  font-size: 0.65rem;
+}
+
+.nav-arrow i {
+  color: #00ffff;
+}
+
+.nav-arrow:hover {
+  background: rgba(0, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.1), inset 0 0 30px rgba(0, 255, 255, 0.05);
+  transform: scale(1.05);
+  color: #ff00ff;
+}
+
+.nav-arrow:hover i {
+  color: #ff00ff;
+  text-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+/* main card – cyberpunk style */
+.card {
+  max-width: 440px;
+  background: rgba(11, 13, 21, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 1.8rem;
+  padding: 2rem 1.8rem 2.2rem;
+  border: 2px solid rgba(0, 255, 255, 0.25);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.08),
+    0 0 60px rgba(255, 0, 255, 0.05),
+    inset 0 0 60px rgba(0, 255, 255, 0.02),
+    0 25px 45px -12px rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+  /* Fade-in animation - loads in 1 second */
+  animation: fadeCyberpunk 1s ease-out forwards;
+}
+
+@keyframes fadeCyberpunk {
+  0% { 
+    opacity: 0; 
+    filter: blur(10px) brightness(0.3);
+    transform: scale(0.96);
+  }
+  40% {
+    filter: blur(3px) brightness(1.3);
+    transform: scale(1.01);
+  }
+  100% { 
+    opacity: 1; 
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 1.8rem;
+  background: linear-gradient(45deg, #00ffff22, #ff00ff22, #00ffff22, #ff00ff22);
+  background-size: 300% 300%;
+  z-index: -1;
+  animation: borderGlow 4s ease-in-out infinite;
+  filter: blur(2px);
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card:hover {
+  box-shadow: 
+    0 0 40px rgba(0, 255, 255, 0.12),
+    0 0 80px rgba(255, 0, 255, 0.08),
+    inset 0 0 60px rgba(0, 255, 255, 0.03),
+    0 30px 55px -10px rgba(0, 0, 0, 0.9);
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+/* avatar / photo */
+.avatar {
+  margin-bottom: 1.2rem;
+}
+
+.avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.2),
+    0 0 60px rgba(255, 0, 255, 0.1),
+    inset 0 0 20px rgba(0, 255, 255, 0.1);
+  border: 2px solid #00ffff;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #0a0e1a, #1a0a2a);
+}
+
+.avatar-circle::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(0, 255, 255, 0.1), transparent, rgba(255, 0, 255, 0.1), transparent);
+  animation: spinGlow 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.avatar-circle img:not([src]) + i,
+.avatar-circle img[src=""] + i {
+  font-size: 4rem;
+  color: #00ffff;
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+/* name & title - cyberpunk */
+.name-title {
+  margin-bottom: 1.8rem;
+}
+
+.name {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #00ffff;
+  letter-spacing: 2px;
+  text-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.3),
+    0 0 40px rgba(0, 255, 255, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #ff00ff;
+  background: rgba(255, 0, 255, 0.08);
+  padding: 0.35rem 1.4rem;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 0, 255, 0.25);
+  text-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 0, 255, 0.05);
+  text-transform: uppercase;
+}
+
+.title i {
+  margin-right: 6px;
+  opacity: 0.6;
+}
+
+/* divider cyberpunk */
+.divider {
+  background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, #00ffff, transparent);
+  opacity: 0.6;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+.divider::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff00ff;
+  font-size: 0.6rem;
+  background: #0b0d15;
+  padding: 0 8px;
+  text-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+/* contact list - cyberpunk */
+.contact-list {
+  gap: 0.9rem;
+}
+
+.contact-item {
+  padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+  border-radius: 60px;
+  background: rgba(0, 255, 255, 0.03);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 255, 255, 0.08);
+  color: #b0d4e8;
+  overflow: hidden;
+}
+
+.contact-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.contact-item:hover::before {
+  left: 100%;
+}
+
+.contact-item:hover {
+  background: rgba(0, 255, 255, 0.06);
+  border-color: rgba(0, 255, 255, 0.25);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.05), inset 0 0 30px rgba(0, 255, 255, 0.02);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 255, 255, 0.06);
+  border-radius: 40px;
+  color: #00ffff;
+  border: 1px solid rgba(0, 255, 255, 0.12);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  background: rgba(0, 255, 255, 0.12);
+  border-color: rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.contact-info {
+  flex-direction: column;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.6rem;
+  letter-spacing: 1.2px;
+  color: #7a9bb5;
+  opacity: 0.8;
+  font-family: 'Orbitron', monospace;
+}
+
+.contact-value {
+  color: #d0e8f5;
+}
+
+.contact-value i {
+  font-size: 0.8rem;
+  margin-left: 4px;
+  color: #00ffff;
+  opacity: 0.5;
+}
+
+.contact-item .fa-chevron-right {
+  color: #00ffff !important;
+  opacity: 0.3 !important;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .fa-chevron-right {
+  opacity: 0.8 !important;
+  transform: translateX(4px);
+}
+
+/* action buttons - cyberpunk */
+.actions {
+  gap: 0.8rem;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.action-btn {
+  background: rgba(0, 255, 255, 0.04);
+  border: 1px solid rgba(0, 255, 255, 0.12);
+  border-radius: 60px;
+  font-size: 0.8rem;
+  color: #b0d4e8;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.action-btn:hover::before {
+  left: 100%;
+}
+
+.action-btn i {
+  color: #00ffff;
+}
+
+.action-btn:hover {
+  background: rgba(0, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.06), inset 0 0 30px rgba(0, 255, 255, 0.02);
+  transform: scale(1.02);
+  color: #00ffff;
+}
+
+.action-btn:hover i {
+  color: #ff00ff;
+  text-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+/* WhatsApp button - full width, on its own line */
+.action-btn.whatsapp-btn {
+  background: rgba(37, 211, 102, 0.08);
+  border-color: rgba(37, 211, 102, 0.2);
+  color: #7ddfa0;
+}
+
+.action-btn.whatsapp-btn:hover {
+  background: rgba(37, 211, 102, 0.15);
+  border-color: rgba(37, 211, 102, 0.4);
+  box-shadow: 0 0 40px rgba(37, 211, 102, 0.08), inset 0 0 30px rgba(37, 211, 102, 0.03);
+  color: #7ddfa0;
+}
+
+.action-btn.whatsapp-btn:hover i {
+  color: #00ff88;
+  text-shadow: 0 0 30px rgba(37, 211, 102, 0.3);
+}
+
+/* responsive */
+
+@media (max-width: 440px) {
+  .card {
+    padding: 1.6rem 1.2rem 1.8rem;
+    border-radius: 1.4rem;
+  }
+  .name {
+    font-size: 1.6rem;
+  }
+  .avatar-circle {
+    width: 90px;
+    height: 90px;
+  }
+  .contact-item {
+    padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+  }
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .action-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.7rem;
+    gap: 6px;
+    min-width: 60px;
+  }
+}

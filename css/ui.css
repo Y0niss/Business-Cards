@@ -1,0 +1,477 @@
+/* ==========================================================
+   UI — page layout, theme arrows, theme button & picker popup.
+   Loaded last so it wins over theme files for layout only.
+   ========================================================== */
+
+/* ---------- Per-theme UI colours (button + popup) ---------- */
+:root,
+[data-theme="cyberpunk"] {
+  --ui-bg: rgba(11, 13, 21, 0.92);
+  --ui-fg: #d0e8f5;
+  --ui-accent: #00ffff;
+  --ui-border: rgba(0, 255, 255, 0.3);
+  --ui-tile: rgba(0, 255, 255, 0.05);
+  --ui-font: 'Orbitron', monospace;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="colorful"] {
+  --ui-bg: rgba(18, 14, 26, 0.94);
+  --ui-fg: #ffffff;
+  --ui-accent: #ff00cc;
+  --ui-border: rgba(255, 255, 255, 0.18);
+  --ui-tile: rgba(255, 255, 255, 0.05);
+  --ui-font: 'Poppins', sans-serif;
+  --ui-text-font: 'Poppins', sans-serif;
+}
+[data-theme="minimal"] {
+  --ui-bg: #ffffff;
+  --ui-fg: #1a1a1e;
+  --ui-accent: #1a1a1e;
+  --ui-border: #e2e2e6;
+  --ui-tile: #f5f5f7;
+  --ui-font: 'Inter', sans-serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="vintage"] {
+  --ui-bg: #f5ede1;
+  --ui-fg: #3d3228;
+  --ui-accent: #6a5a48;
+  --ui-border: #c4ad93;
+  --ui-tile: rgba(180, 150, 120, 0.1);
+  --ui-font: 'Playfair Display', serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="maximalist"] {
+  --ui-bg: #1a1210;
+  --ui-fg: #f0e0c0;
+  --ui-accent: #c9a84c;
+  --ui-border: rgba(201, 168, 76, 0.6);
+  --ui-tile: rgba(201, 168, 76, 0.06);
+  --ui-font: 'Playfair Display', serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="vangogh"] {
+  --ui-bg: #1f1714;
+  --ui-fg: #f0dca8;
+  --ui-accent: #d4a843;
+  --ui-border: rgba(212, 168, 67, 0.6);
+  --ui-tile: rgba(212, 168, 67, 0.06);
+  --ui-font: 'Playfair Display', serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="cowboy"] {
+  --ui-bg: #3d2a1a;
+  --ui-fg: #ecd9b4;
+  --ui-accent: #d4a84a;
+  --ui-border: rgba(184, 134, 58, 0.7);
+  --ui-tile: rgba(184, 134, 58, 0.08);
+  --ui-font: 'Playfair Display', serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+[data-theme="natural"] {
+  --ui-bg: #f5f0ea;
+  --ui-fg: #3a4a2a;
+  --ui-accent: #5a6a4a;
+  --ui-border: #8a9a7a;
+  --ui-tile: rgba(90, 106, 74, 0.07);
+  --ui-font: 'Playfair Display', serif;
+  --ui-text-font: 'Inter', sans-serif;
+}
+
+/* ---------- Page layout ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Desktop: [prev] [card] [next]  —  theme button under the card */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 460px) auto;
+  grid-template-areas:
+    "prev card next"
+    ".    theme .";
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 1rem;
+}
+
+.stage > .card {
+  grid-area: card;
+  justify-self: center;
+}
+
+.nav-prev { grid-area: prev; }
+.nav-next { grid-area: next; }
+
+/* stays in view at the bottom even when the card is taller than the screen */
+.theme-btn {
+  grid-area: theme;
+  justify-self: center;
+  position: sticky;
+  bottom: 1rem;
+}
+
+/* Arrows are <button>s now — reset native button bits only */
+button.nav-arrow {
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.corner:empty {
+  display: none;
+}
+
+/* ---------- Theme button ---------- */
+.theme-btn {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 52px;
+  padding: 0 1.1rem 0 1rem;
+  border: 2px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: var(--ui-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ui-accent);
+}
+
+.theme-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-btn > i {
+  color: var(--ui-accent);
+  font-size: 1rem;
+}
+
+.theme-btn-count {
+  font-family: var(--ui-text-font);
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.dots {
+  display: inline-flex;
+}
+
+.dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-bg);
+  margin-left: -5px;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.25);
+}
+
+.dots span:first-child {
+  margin-left: 0;
+}
+
+/* ---------- Picker popup ---------- */
+.picker {
+  width: min(660px, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: min(85vh, 760px);
+  max-height: min(85dvh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 1.4rem;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: var(--ui-text-font);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* keep the popup readable even on glassy themes */
+[data-theme="cyberpunk"] .picker { background: #0d1019; }
+[data-theme="colorful"] .picker { background: #14101c; }
+
+.picker[open] {
+  animation: picker-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.picker::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes picker-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.picker-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1rem 1.4rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.picker-title {
+  font-family: var(--ui-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.picker-sub {
+  font-size: 0.78rem;
+  opacity: 0.65;
+  margin-top: 0.15rem;
+}
+
+.picker-close {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ui-border);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.picker-close:hover {
+  background: var(--ui-tile);
+  transform: rotate(90deg);
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 1.2rem 1.25rem 1.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.65rem 0.65rem 0.8rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: var(--ui-tile);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+  border-color: var(--ui-border);
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.5);
+}
+
+.swatch[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+}
+
+/* palette strip: first colour = page background, rest = card colours */
+.swatch-palette {
+  display: flex;
+  height: 64px;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.2);
+}
+
+.swatch-palette span {
+  flex: 1;
+}
+
+.swatch-palette span:first-child {
+  flex: 1.6;
+}
+
+.swatch-name {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0 0.15rem;
+}
+
+.swatch-tag {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  padding: 0 0.15rem;
+  margin-top: -0.4rem;
+}
+
+.swatch-check {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 24px;
+  height: 24px;
+  display: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  font-size: 0.7rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="cyberpunk"] .swatch-check,
+[data-theme="colorful"] .swatch-check {
+  color: #0b0d15;
+}
+
+.swatch[aria-pressed="true"] .swatch-check {
+  display: grid;
+}
+
+/* ---------- Keyboard focus ---------- */
+.nav-arrow:focus-visible,
+.theme-btn:focus-visible,
+.swatch:focus-visible,
+.picker-close:focus-visible,
+.contact-item:focus-visible,
+.action-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet & phone ---------- */
+@media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+  }
+
+  /* card full width; [prev] [theme] [next] bar sticks to the bottom */
+  .stage {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "card card card"
+      "prev theme next";
+    gap: 1rem 0.6rem;
+    align-items: center;
+  }
+
+  .stage > .card {
+    width: 100%;
+  }
+
+  .nav-prev,
+  .nav-next,
+  .theme-btn {
+    position: sticky;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .nav-arrow {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .theme-btn {
+    justify-self: stretch;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 0.9rem;
+  }
+
+  .theme-btn-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .picker {
+    width: calc(100vw - 1rem);
+    margin: auto auto 0.5rem;
+    border-radius: 1.4rem 1.4rem 1.1rem 1.1rem;
+  }
+
+  .picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 1rem;
+  }
+
+  .swatch-palette {
+    height: 52px;
+  }
+}
+
+@media (max-width: 360px) {
+  .theme-btn-count,
+  .theme-btn .dots {
+    display: none;
+  }
+}
+
+/* Short screens on desktop: start from the top so nothing is clipped */
+@media (min-width: 601px) and (max-height: 820px) {
+  body {
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
