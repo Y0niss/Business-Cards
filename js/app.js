@@ -44,6 +44,7 @@
   var themeBtnCount = $('.theme-btn-count', themeBtn);
   var themeBtnDots = $('.dots', themeBtn);
   var metaColor = $('meta[name="theme-color"]');
+  var tabIcon = $('#tab-icon');
   var picker = $('#picker');
   var grid = $('.picker-grid', picker);
 
@@ -76,6 +77,7 @@
     themeBtnDots.innerHTML = paletteSpans(t.palette.slice(1, 4));
     themeBtn.setAttribute('aria-label', 'Choose a theme. Current: ' + t.name);
     if (metaColor) metaColor.setAttribute('content', t.palette[0]);
+    if (tabIcon) tabIcon.setAttribute('href', 'img/icons/' + t.id + '.svg');
 
     $$('.swatch', grid).forEach(function (s) {
       s.setAttribute('aria-pressed', s.getAttribute('data-id') === t.id ? 'true' : 'false');
