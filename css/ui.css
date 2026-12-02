@@ -4,7 +4,6 @@
    ========================================================== */
 
 /* ---------- Per-theme UI colours (button + popup) ---------- */
-:root,
 [data-theme="cyberpunk"] {
   --ui-bg: rgba(11, 13, 21, 0.92);
   --ui-fg: #d0e8f5;
@@ -96,7 +95,8 @@
   --ui-font: 'Space Grotesk', sans-serif;
   --ui-text-font: 'Space Grotesk', sans-serif;
 }
-[data-theme="terminal"] {
+[data-theme="terminal"],
+:root:not([data-theme]) {
   --ui-bg: #07100a;
   --ui-fg: #b6ffc9;
   --ui-accent: #39ff7a;

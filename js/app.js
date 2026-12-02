@@ -11,6 +11,7 @@
 
   // palette[0] = page background, the rest = card colours
   var THEMES = [
+    { id: 'terminal',   name: 'Terminal',     tag: 'Hacker · mono',    font: "'JetBrains Mono', monospace", icon: 'fa-terminal', corner: '',  palette: ['#030603', '#07100a', '#1d4a2b', '#39ff7a', '#b6ffc9'] },
     { id: 'cyberpunk',  name: 'Cyberpunk',    tag: 'Neon · dark',      font: "'Orbitron', monospace",     icon: 'fa-code',        corner: '',  palette: ['#0b0d15', '#00ffff', '#ff00ff', '#7a9bb5', '#d0e8f5'] },
     { id: 'colorful',   name: 'Color Splash', tag: 'Rainbow · dark',   font: "'Poppins', sans-serif",     icon: 'fa-code',        corner: '',  palette: ['#0a0a0f', '#ff0066', '#ff00cc', '#6600ff', '#00ffcc'] },
     { id: 'minimal',    name: 'Minimal',      tag: 'Clean · light',    font: "'Inter', sans-serif",       icon: 'fa-code',        corner: '',  palette: ['#f5f5f7', '#ffffff', '#e8e8ea', '#6e6e78', '#1a1a1e'] },
@@ -21,7 +22,6 @@
     { id: 'natural',    name: 'Natural',      tag: 'Sage · linen',     font: "'Playfair Display', serif", icon: 'fa-leaf',        corner: '✦', palette: ['#e8e0d8', '#f5f0ea', '#8a9a7a', '#6a7a5a', '#4a5a3a'] },
     { id: 'aurora',     name: 'Aurora Glass', tag: 'Frosted · glow',   font: "'Space Grotesk', sans-serif", icon: 'fa-code',     corner: '',  palette: ['#070b1a', '#7cf5d3', '#b58cff', '#ff50aa', '#eef3ff'] },
     { id: 'brutalist',  name: 'Brutalist',    tag: 'Bold · blocky',    font: "'Space Grotesk', sans-serif", icon: 'fa-bolt',     corner: '',  palette: ['#fff1b8', '#ffffff', '#ffd23f', '#7aa2ff', '#111111'] },
-    { id: 'terminal',   name: 'Terminal',     tag: 'Hacker · mono',    font: "'JetBrains Mono', monospace", icon: 'fa-terminal', corner: '',  palette: ['#030603', '#07100a', '#1d4a2b', '#39ff7a', '#b6ffc9'] },
     { id: 'ocean',      name: 'Ocean',        tag: 'Deep sea · sand',  font: "'Poppins', sans-serif",       icon: 'fa-water',    corner: '',  palette: ['#021a2e', '#053457', '#0f6e94', '#4fd1e8', '#f6e7c1'] },
     { id: 'sakura',     name: 'Sakura',       tag: 'Blossom · soft',   font: "'DM Serif Display', serif",   icon: 'fa-seedling', corner: '',  palette: ['#fff0f3', '#fffafb', '#f4b9c7', '#e8708c', '#6b2c3e'] },
     { id: 'editorial',  name: 'Editorial',    tag: 'Newsprint · ink',  font: "'DM Serif Display', serif",   icon: 'fa-pen-nib',  corner: '',  palette: ['#e9e7e1', '#fbfaf6', '#d6d2c8', '#c8102e', '#141414'] },
