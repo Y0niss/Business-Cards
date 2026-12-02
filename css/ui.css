@@ -458,10 +458,100 @@ button.nav-arrow {
   }
 }
 
-/* Short screens on desktop: start from the top so nothing is clipped */
-@media (min-width: 601px) and (max-height: 820px) {
+/* Short portrait screens: start from the top so nothing is clipped */
+@media (orientation: portrait) and (min-width: 601px) and (max-height: 820px) {
   body {
     align-items: flex-start;
+  }
+}
+
+/* ==========================================================
+   Landscape version — horizontal card on wide screens
+   left: avatar, name, actions · right: contact list
+   ========================================================== */
+@media (orientation: landscape) and (min-width: 700px) {
+  .stage {
+    grid-template-columns: auto minmax(0, 880px) auto;
+  }
+
+  .stage > .card {
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "avatar   contacts"
+      "name     contacts"
+      "divider  contacts"
+      "actions  contacts";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+    padding: 2.4rem 2.4rem 2.2rem;
+  }
+
+  .card .avatar { grid-area: avatar; }
+  .card .name-title { grid-area: name; margin-bottom: 0; }
+  .card .divider { grid-area: divider; margin: 1rem 0 1.2rem; }
+  .card .actions { grid-area: actions; margin: 0; align-self: end; }
+  .card .contact-list {
+    grid-area: contacts;
+    align-self: center;
+    margin-bottom: 0;
+  }
+}
+
+/* Short landscape (phones turned sideways) */
+@media (orientation: landscape) and (min-width: 700px) and (max-height: 520px) {
+  body {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+
+  .stage {
+    grid-template-areas:
+      "prev card next"
+      "prev card theme";
+    grid-template-rows: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .stage > .card {
+    padding: 1.4rem 1.6rem;
+  }
+
+  .card .avatar-circle {
+    width: 76px;
+    height: 76px;
+  }
+
+  .card .avatar { margin-bottom: 0.5rem; }
+  .card .name { font-size: 1.45rem; white-space: nowrap; }
+  .card .title { margin-top: 0.3rem; }
+  .card .divider { margin: 0.5rem 0 0.7rem; }
+  .card .contact-list { gap: 0.45rem; }
+  .card .contact-item { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .card .actions { gap: 0.4rem; }
+  .card .action-btn { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+
+  .nav-arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .theme-btn {
+    position: sticky;
+    bottom: 0.75rem;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    align-self: end;
+  }
+
+  .theme-btn-name,
+  .theme-btn-count,
+  .theme-btn .dots {
+    display: none;
   }
 }
 
